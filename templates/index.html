@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Crop Disease Prediction</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+color:white;
+background-image:url("https://img.freepik.com/premium-photo/commercial-photo-farmer-using-tablet-analyze-data-revolutionizing-agriculture_1329608-796.jpg");
+background-size:cover;
+background-position:center;
+height:100vh;
+}
+
+nav{
+background:rgba(0,0,0,0.6);
+padding:15px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:20px;
+font-size:20px;
+}
+
+nav a:hover{
+color:yellow;
+}
+
+.dropdown{
+display:inline-block;
+position:relative;
+}
+
+.dropdown-content{
+display:none;
+position:absolute;
+background:black;
+min-width:120px;
+}
+
+.dropdown-content a{
+display:block;
+padding:10px;
+color:white;
+text-decoration:none;
+}
+
+.dropdown-content a:hover{
+background:gray;
+}
+
+.dropdown:hover .dropdown-content{
+display:block;
+
+}
+
+h1{
+margin-top:150px;
+font-size:45px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+<a href="/?lang={{ lang }}">{% if lang=="mr" %}मुख्यपृष्ठ{% else %}Home{% endif %}</a>
+<a href="{{ url_for('about') }}?lang={{ lang }}">{% if lang=="mr" %}विषयी{% else %}About{% endif %}</a>
+<a href="/upload?lang={{ lang }}">{% if lang=="mr" %}प्रतिमा अपलोड करा{% else %}Upload Image{% endif %}</a>
+<a href="/contact?lang={{ lang }}">{% if lang=="mr" %}संपर्क{% else %}Contact{% endif %}</a>
+
+<div class="dropdown">
+<a href="#">{% if lang=="mr" %}भाषा{% else %}Language{% endif %}</a>
+<div class="dropdown-content">
+<a href="/?lang=en">English</a>
+<a href="/?lang=mr">Marathi</a>
+</div>
+</div>
+</nav>
+
+<h1>{{ title }}</h1>
+<p>{{ welcome }}</p>
+
+</body>
+</html>

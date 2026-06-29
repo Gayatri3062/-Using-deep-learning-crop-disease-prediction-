@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Result</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f0fff0;
+text-align:center;
+padding:40px;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+display:inline-block;
+box-shadow:0 2px 10px rgba(0,0,0,0.2);
+}
+
+img{
+width:300px;
+border-radius:10px;
+margin-bottom:20px;
+}
+
+h2{
+color:green;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+{% if lang=="mr" %}
+
+<h2>पिक रोग ओळख परिणाम</h2>
+
+<p><b>अपलोड केलेला फोटो:</b></p>
+
+{% else %}
+
+<h2>Crop Disease Detection Result</h2>
+
+<p><b>Uploaded Image:</b></p>
+
+{% endif %}
+
+
+<img src="{{image}}">
+
+<br><br>
+
+
+{% if lang=="mr" %}
+
+<p><b>रोग :</b> {{disease}}</p>
+
+<p><b>औषध :</b> {{medicine}}</p>
+
+<p><b>काळजी :</b> {{precaution}}</p>
+
+{% else %}
+
+<p><b>Disease :</b> {{disease}}</p>
+
+<p><b>Medicine :</b> {{medicine}}</p>
+
+<p><b>Precaution :</b> {{precaution}}</p>
+
+{% endif %}
+
+
+<br><br>
+
+<a href="/upload?lang={{lang}}">
+
+{% if lang=="mr" %}
+
+नवीन फोटो अपलोड करा
+
+{% else %}
+
+Upload Another Image
+
+{% endif %}
+
+</a>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% if lang=="mr" %}प्रकल्पाबद्दल & पिकांची माहिती{% else %}About Project & Crop Information{% endif %}</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background:#f0fff0;
+            text-align: center;
+            color: #333;
+        }
+        h1 {
+            color: green;
+            margin-top: 20px;
+        }
+        h2 {
+            color: darkgreen;
+        }
+        p, li {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        .section {
+            background: white;
+            width: 90%;
+            margin: 40px auto;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 10px gray;
+            text-align: left;
+        }
+        .crops {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        .crop-box {
+            width: 250px;
+            background: white;
+            margin: 15px;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+            text-decoration: none;
+            color: black;
+        }
+        .crop-box img {
+            width: 100%;
+            height: 150px;
+            border-radius: 10px;
+        }
+        .crop-info {
+            display: none;
+            width: 90%;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 10px gray;
+            text-align: left;
+        }
+        .crop-info:target {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<h1>{% if lang=="mr" %}प्रकल्पाबद्दल & पिकांची माहिती{% else %}About Project & Crop Information{% endif %}</h1>
+
+<div class="section">
+    <h2>{% if lang=="mr" %}प्रकल्प कसा कार्य करतो{% else %}How It Works{% endif %}</h2>
+    {% if lang=="mr" %}
+    <p>
+        हा प्रकल्प AI आधारित पिक रोग ओळख प्रणाली आहे. शेतकऱ्यांनी किंवा अधिकार्‍यांनी फोटो अपलोड केल्यावर, AI मॉडेल त्या पिकांचे विश्लेषण करते.
+        मॉडेल ओळखते की पिक निरोगी आहे की, आंशिक नुकसान झाले आहे की, गंभीर नुकसान झाले आहे.
+        परिणामी, शेतकऱ्यांना योग्य वेळेत उपाययोजना करण्यास मदत होते आणि उत्पादन सुरक्षित राहते.
+    </p>
+    <p>
+        <strong>Workflow:</strong>
+        <ol>
+            <li>सर्वप्रथम, वापरकर्ता वेबसाइटला भेट देतो.</li>
+            <li>शेतकऱ्यांनी किंवा अधिकार्‍यांनी पिकाचे फोटो अपलोड करावे.</li>
+            <li>AI मॉडेल प्रतिमेचे विश्लेषण करते आणि ओळखते की पिक निरोगी आहे की, आंशिक नुकसान झाले आहे की, गंभीर नुकसान झाले आहे.</li>
+            <li>शेवटी, सिस्टम शेतकऱ्यांना योग्य उपाययोजना सुचवते आणि उत्पादन सुरक्षित राहण्यास मदत करते.</li>
+        </ol>
+    </p>
+    {% else %}
+    <p>
+        This project is an AI-driven Crop Disease Detection System. When farmers or officers upload images, the AI model analyzes the crops.
+        The model identifies whether the crops are healthy, partially damaged, or severely damaged.
+        As a result, it helps farmers take timely actions and protect their yield.
+    </p>
+    <p>
+        <strong>Workflow:</strong>
+        <ol>
+            <li>First, the user visits the website.</li>
+            <li>Farmers or officers upload images of the crops.</li>
+            <li>The AI model analyzes the image and identifies whether the crops are healthy, partially damaged, or severely damaged.</li>
+            <li>Finally, the system provides suggestions to the farmers for timely actions to protect the yield.</li>
+        </ol>
+    </p>
+    {% endif %}
+</div>
+
+<div class="crops">
+    <a href="#soybean" class="crop-box">
+        <img src="https://img.freepik.com/premium-photo/close-up-soybean-plant-cultivated-agricultural-field-agriculture-crop-protection_255667-33741.jpg?w=2000">
+        <h3>{% if lang=="mr" %}सोयाबीन{% else %}Soybean{% endif %}</h3>
+    </a>
+    <a href="#wheat" class="crop-box">
+        <img src="https://wallpapercave.com/wp/wp9729371.jpg">
+        <h3>{% if lang=="mr" %}गहू{% else %}Wheat{% endif %}</h3>
+    </a>
+    <a href="#jowar" class="crop-box">
+        <img src="https://c8.alamy.com/comp/A9JKB1/jowar-jawar-jawari-sorghum-plant-fields-A9JKB1.jpg">
+        <h3>{% if lang=="mr" %}ज्वारी{% else %}Jowar{% endif %}</h3>
+    </a>
+    <a href="#bajra" class="crop-box">
+        <img src="https://static.toiimg.com/img/98556426/Master.jpg">
+        <h3>{% if lang=="mr" %}बाजरी{% else %}Bajra{% endif %}</h3>
+    </a>
+    <a href="#sugarcane" class="crop-box">
+        <img src="https://static.vecteezy.com/system/resources/previews/024/270/153/large_2x/sugarcane-field-plant-green-natural-background-photo.jpg">
+        <h3>{% if lang=="mr" %}ऊस{% else %}Sugarcane{% endif %}</h3>
+    </a>
+    <a href="#capsicum" class="crop-box">
+        <img src="https://www.netafimindia.com/bynder/00E33388-6E92-485B-8EEFAAAF53AB8652-capsicum-grown-in-greenhouse-close-up-photo-.jpg">
+        <h3>{% if lang=="mr" %}मिरची{% else %}Capsicum{% endif %}</h3>
+    </a>
+    <a href="#turmeric" class="crop-box">
+        <img src="https://thegourmanticgarden.com/wp-content/uploads/2023/06/turmeric-thegourmanticgarden-IMG_4356.jpg">
+        <h3>{% if lang=="mr" %}हळद{% else %}Turmeric{% endif %}</h3>
+    </a>
+    <a href="#cotton" class="crop-box">
+        <img src="https://static.vecteezy.com/system/resources/previews/037/977/230/large_2x/ai-generated-cotton-flower-branch-on-nature-photo.jpg">
+        <h3>{% if lang=="mr" %}कापूस{% else %}Cotton{% endif %}</h3>
+    </a>
+    <a href="#mango" class="crop-box">
+        <img src="https://i.etsystatic.com/20948249/r/il/3387bd/5519808237/il_600x600.5519808237_1iy8.jpg">
+        <h3>{% if lang=="mr" %}आंबा{% else %}Mango{% endif %}</h3>
+    </a>
+    <a href="#tomato" class="crop-box">
+        <img src="https://cdn.mos.cms.futurecdn.net/pXE6uMnsxCRVvKCHQKs9uT.jpg">
+        <h3>{% if lang=="mr" %}टमाटर{% else %}Tomato{% endif %}</h3>
+    </a>
+    <a href="#onion" class="crop-box">
+        <img src="https://purevege.com/wp-content/uploads/2020/07/5tips_to_grow_great_onions-675x450.jpg">
+        <h3>{% if lang=="mr" %}कांदा{% else %}Onion{% endif %}</h3>
+    </a>
+    <a href="#banana" class="crop-box">
+        <img src="https://www.shutterstock.com/image-photo/organic-bananas-plantation-bunch-green-600nw-1472165870.jpg">
+        <h3>{% if lang=="mr" %}केळी{% else %}Banana{% endif %}</h3>
+    </a>
+</div>
+
+
+<div id="soybean" class="crop-info">
+    {% if lang=="mr" %}
+        <h2>सोयाबीन</h2>
+        <p>सोयाबीन हा तेलबिया पीक असून प्रथिने आणि तेलाचा समृद्ध स्रोत आहे. पिकासाठी 90-120 दिवस लागतात. सोयाबीन उबदार, आर्द्र हवामानात चांगली वाढते. चांगल्या उत्पादनासाठी निचरा होणारी काळी किंवा लोम माती आवश्यक आहे. पिकाला 60-100 सेमी पाऊस लागतो. खरीप हंगामात जून-जुलै मध्ये पेरणी केली जाते. या पिकाचा उपयोग सोया तेल, दूध, टोफू आणि पशुखाद्यासाठी होतो. सोयाबीन मातीतील नायट्रोजन वाढवून सुपीकता सुधारते. </p>
+    {% else %}
+        <h2>Soybean</h2>
+        <p>Soybean is an oilseed crop rich in protein and oil. The crop duration is 90-120 days. It grows best in warm, moist climate. Well-drained black or loamy soil is ideal. Requires 60-100 cm rainfall. Sown during Kharif season, June-July. Used for soy oil, milk, tofu, and animal feed. Helps improve soil nitrogen content and fertility.</p>
+    {% endif %}
+</div>
+
+<div id="wheat" class="crop-info">
+    {% if lang=="mr" %}
+        <h2>गहू</h2>
+        <p>गहू हा महत्त्वाचा धान्यपिक आहे, पीठ, ब्रेड, चपाती, पास्ता आणि बिस्कीट तयार करण्यासाठी वापरला जातो. पिकासाठी 110-150 दिवस लागतात. थंड, कोरडे हवामान आणि सुपीक लोम किंवा गाळाची माती योग्य आहे. पिकाला 50-75 सेमी पाऊस लागतो. रब्बी हंगामात ऑक्टोबर-डिसेंबर मध्ये पेरणी केली जाते. गहू कार्बोहायड्रेट्स आणि ऊर्जा पुरवतो.</p>
+    {% else %}
+        <h2>Wheat</h2>
+        <p>Wheat is an important cereal crop used for flour, bread, chapati, pasta, and biscuits. Crop duration is 110-150 days. Prefers cool, dry climate and fertile loamy/alluvial soil. Requires 50-75 cm rainfall. Sown in Rabi season (Oct-Dec). Provides carbohydrates and energy.</p>
+    {% endif %}
+</div>
+
+<div id="jowar" class="crop-info">
+    {% if lang=="mr" %}
+        <h2>ज्वारी</h2>
+        <p>ज्वारी हा धान्य पिक आहे, मुख्यतः कोरड्या प्रदेशात लागवड होते. पिकासाठी 100-120 दिवस लागतात. उष्ण आणि कोरडे हवामान पसंत करते. काळी किंवा मध्यम सुपीक माती योग्य आहे. पिकाला 40-100 सेमी पाऊस लागतो. जून-जुलै मध्ये पेरणी केली जाते. ज्वारी भाकरी, पारंपरिक पदार्थ आणि पशुखाद्यासाठी वापरली जाते. फायबर, प्रथिने आणि खनिजांनी समृद्ध आहे.</p>
+    {% else %}
+        <h2>Sorghum (Jowar)</h2>
+        <p>Jowar is a cereal crop mainly grown in dry regions. Crop duration 100-120 days. Prefers hot, dry climate. Grows well in black or medium fertile soil. Requires 40-100 cm rainfall. Sown June-July. Used for bhakri, traditional foods, and animal feed. Rich in fiber, protein, and minerals.</p>
+    {% endif %}
+</div>
+
+<div id="bajra" class="crop-info">
+    {% if lang=="mr" %}
+        <h2>बाजरी</h2>
+        <p>बाजरी ही कोरड्या प्रदेशातील धान्य पिक आहे. पिकासाठी 75-100 दिवस लागतात. उष्ण, कोरडे हवामान पसंत करते. वालुकामय लोम माती योग्य आहे. पिकाला 40-60 सेमी पाऊस लागतो. मे-जुलै मध्ये पेरणी केली जाते. बाजरी लोह, फायबर आणि प्रथिने समृद्ध आहे. दुष्काळ प्रतिरोधक आहे.</p>
+    {% else %}
+        <h2>Pearl Millet (Bajra)</h2>
+        <p>Bajra is a millet grown in dry regions. Crop duration 75-100 days. Prefers hot, dry climate. Sandy loam soil is ideal. Requires 40-60 cm rainfall. Sown May-July. Rich in iron, fiber, and protein. Highly drought-resistant.</p>
+    {% endif %}
+</div>
+
+<div id="sugarcane" class="crop-info">
+    {% if lang=="mr" %}
+        <h2>ऊस</h2>
+        <p>ऊस हा गोड पीक आहे, उष्णकटिबंधीय व उपोष्णकटिबंधीय हवामानात चांगली वाढते. पिकासाठी 10-18 महिने लागतात. सुपीक आणि नमी धरू शकणारी माती आवश्यक आहे. पिकाला भरपूर पाणी आवश्यक आहे. ऊस साखर, रस, जूस आणि इंधनासाठी वापरला जातो. झाड उंच वाढते. कीटक व रोग नियंत्रण गरजेचे आहे. योग्य काळजी घेतल्यास उत्पादन चांगले मिळते.</p>
+    {% else %}
+        <h2>Sugarcane</h2>
+        <p>Sugarcane is a sweet crop that grows in tropical and subtropical climates. Crop duration 10-18 months. Requires fertile, moisture-retaining soil and adequate water. Used for sugar, juice, syrup, and fuel. Plants grow tall. Pest and disease management needed. Proper care ensures good yield.</p>
+    {% endif %}
+</div>
+
+<div id="capsicum" class="crop-info">
+    {% if lang=="mr" %}
+        <h2>मिरची (कॅप्सिकम)</h2>
+        <p>कॅप्सिकम ही भाजीपाला पीक आहे. पिकासाठी सुपीक माती आणि पुरेसा पाणी आवश्यक आहे. फळासाठी 60-90 दिवस लागतात. फळ लाल, हिरवा, पिवळा रंगात येते. सलाड, सूप, भाज्या आणि मसाल्यात वापरली जाते. जीवनसत्त्वे आणि अँटीऑक्सिडंट्स मुबलक प्रमाणात असतात. झाडाची काळजी घेतल्यास उत्पादन जास्त मिळते. फळ मऊ आणि रसाळ असते. कीटक आणि रोग नियंत्रण आवश्यक आहे. आर्थिकदृष्ट्या फायदेशीर पीक आहे.</p>
+    {% else %}
+        <h2>Capsicum</h2>
+        <p>Capsicum is a vegetable crop. Requires fertile soil and adequate water. Fruit matures in 60-90 days. Comes in red, green, yellow colors. Used in salads, soups, vegetables, and spices. Rich in vitamins and antioxidants. Proper care increases yield. Fruits are soft and juicy. Pest and disease management required. Economically profitable crop.</p>
+    {% endif %}
+</div>
+
+<div id="turmeric" class="crop-info">
+    {% if lang=="mr" %}
+        <h2>हळद</h2>
+        <p>हळद ही मुळ पीक आहे, उष्णकटिबंधीय हवामानात चांगली वाढते. पिकासाठी 7-10 महिने लागतात. सुपीक, नमी धरू शकणारी माती आवश्यक आहे. मसाला, औषध आणि रंगासाठी महत्त्वाची आहे. झाड साधारण 1 मीटर उंच असते. मुळ कडकसर आणि गोडसर असते. योग्य खत आणि पाणी दिल्यास उत्पादन चांगले मिळते. कीटक आणि रोग नियंत्रण आवश्यक आहे. आर्थिकदृष्ट्या फायदेशीर आहे. औषधीय गुणधर्मांनी समृद्ध आहे.</p>
+    {% else %}
+        <h2>Turmeric</h2>
+        <p>Turmeric is a root crop that grows in tropical climates. Crop duration 7-10 months. Requires fertile, moisture-retaining soil. Used for spice, medicine, and dye. Plant grows about 1 meter tall. Root is firm and slightly sweet. Proper fertilizers and water increase yield. Pest and disease management required. Economically profitable. Rich in medicinal properties.</p>
+    {% endif %}
+</div>
+
+<div id="cotton" class="crop-info">
+    {% if lang=="mr" %}
+        <h2>कापूस</h2>
+        <p>कापूस ही उष्णकटिबंधीय हवामानात चांगली वाढणारी धान्य पीक आहे. पिकासाठी 150-180 दिवस लागतात. हलकी, सुपीक माती आणि योग्य पाणी आवश्यक आहे. झाडाची उंची 1.2 ते 2 मीटर असते. फळात पांढरे किंवा करडी रेशे येतात. मुख्यत्वे वस्त्रोद्योगासाठी लागते. योग्य काळजी आणि कीटकनाशकांचा वापर उत्पादन वाढवतो. मातीची सुपीकता टिकवते. शेतकऱ्यांसाठी आर्थिक लाभाचा स्रोत आहे.</p>
+    {% else %}
+        <h2>Cotton</h2>
+        <p>Cotton is a tropical crop. Crop duration 150-180 days. Requires light, fertile soil and adequate water. Plant grows 1.2-2 meters tall. Bolls produce white or brown fibers. Mainly used in textile industry. Proper care and pesticide use increase yield. Maintains soil fertility. Source of income for farmers.</p>
+    {% endif %}
+</div>
+
+<div id="mango" class="crop-info">
+    {% if lang=="mr" %}
+        <h2>आंबा</h2>
+        <p>आंबा हा उष्णकटिबंधीय फळ पिक आहे. भरपूर सूर्यप्रकाश आणि हलकी सुपीक माती आवश्यक आहे. झाड 3-5 वर्षांनी फळ देते. फळ मोठे, रसाळ, गोडसर असते. रस, जॅम, मिठाईसाठी वापरले जाते. योग्य काळजी घेतल्यास उत्पादन जास्त मिळते. पाणी आणि खत पुरवठा आवश्यक आहे. कीटक आणि रोग नियंत्रण आवश्यक आहे. आर्थिकदृष्ट्या फायदेशीर आहे. जीवनसत्त्वे समृद्ध आहे.</p>
+    {% else %}
+        <h2>Mango</h2>
+        <p>Mango is a tropical fruit crop. Requires full sunlight and fertile soil. Trees bear fruit in 3-5 years. Fruit is large, juicy, and sweet. Used for juice, jams, and desserts. Proper care increases yield. Adequate water and fertilization needed. Pest and disease management required. Economically profitable. Rich in vitamins and nutrients.</p>
+    {% endif %}
+</div>
+
+<div id="tomato" class="crop-info">
+    {% if lang=="mr" %}
+        <h2>टमाटर</h2>
+        <p>टमाटर ही भाजीपाला पीक आहे. 70-100 दिवसात फळ तयार होते. सुपीक, हलकी माती आणि पुरेशी सूर्यप्रकाश आवश्यक आहे. सलाड, सूप, सॉस आणि भाज्यांसाठी उपयोगी आहे. विविध रंग, आकार आणि स्वादात उपलब्ध आहे. जीवनसत्त्वे आणि अँटीऑक्सिडंट्स मुबलक आहेत. योग्य काळजी घेतल्यास उत्पादन जास्त मिळते. रासायनिक कीटकनाशक मर्यादित वापरणे आवश्यक आहे. आर्थिकदृष्ट्या फायदेशीर आहे.</p>
+    {% else %}
+        <h2>Tomato</h2>
+        <p>Tomato is a vegetable crop. Matures in 70-100 days. Requires fertile, light soil and adequate sunlight. Used in salads, soups, sauces, and dishes. Available in different colors, sizes, and flavors. Rich in vitamins and antioxidants. Proper care increases yield. Limited chemical pesticide use recommended. Economically profitable crop.</p>
+    {% endif %}
+</div>
+
+<div id="onion" class="crop-info">
+    {% if lang=="mr" %}
+        <h2>कांदा</h2>
+        <p>कांदा हा वार्षिक धान्यपिक आहे. पिकासाठी थंड, सौम्य हवामान आणि सुपीक माती आवश्यक आहे. पिकासाठी 90-120 दिवस लागतात. भाजी, मसाला आणि अन्नसाहित्यात उपयोग होतो. योग्य खत आणि पाण्याची पूर्तता आवश्यक आहे. कीटक व रोग नियंत्रण आवश्यक आहे. योग्य काळजी घेतल्यास उत्पादन जास्त मिळते. आर्थिकदृष्ट्या फायदेशीर आहे.</p>
+    {% else %}
+        <h2>Onion</h2>
+        <p>Onion is an annual crop. Requires cool, mild climate and fertile soil. Crop duration 90-120 days. Used in vegetables, spices, and cooking. Proper fertilizers and water necessary. Pest and disease management needed. Proper care increases yield. Economically profitable crop.</p>
+    {% endif %}
+</div>
+
+<div id="banana" class="crop-info">
+    {% if lang=="mr" %}
+        <h2>केळी</h2>
+        <p>केळी ही उष्णकटिबंधीय फळ पिक आहे. सुपीक माती आणि भरपूर पाणी आवश्यक आहे. 9-12 महिन्यांत फळ तयार होते. फळ गोडसर, रसाळ आहे. ताज्या खाण्यास तसेच जूस, मिठाईसाठी वापरली जाते. झाड उंच आणि हिरवट आहे. योग्य काळजी घेतल्यास उत्पादन जास्त मिळते. कीटक आणि रोग नियंत्रण आवश्यक आहे. आर्थिकदृष्ट्या फायदेशीर आहे. जीवनसत्त्वे, खनिजे आणि ऊर्जा मुबलक देते.</p>
+    {% else %}
+        <h2>Banana</h2>
+        <p>Banana is a tropical fruit crop. Requires fertile soil and plenty of water. Matures in 9-12 months. Fruit is sweet and juicy. Used fresh, for juice, and desserts. Plant is tall and leafy. Proper care increases yield. Pest and disease management required. Economically beneficial. Rich in vitamins, minerals, and energy.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% if lang=="mr" %}संपर्क साधा{% else %}Contact Us{% endif %}</title>
+    <style>
+        body { font-family: Arial;
+        background:#f0fff0;
+         color:#333;
+          }
+        .container { width:90%;
+         max-width:700px;
+         margin:50px auto;
+         background:white;
+         padding:30px;
+         border-radius:15px;
+          box-shadow:0 0 15px gray;
+           }
+        h1 { text-align:center;
+        color:green;
+         }
+        input, textarea { width:100%;
+         padding:10px;
+          margin:10px 0;
+          border-radius:8px;
+           border:1px solid #ccc;
+           font-size:16px;
+           }
+        textarea { height:120px;
+         }
+        button { background:green;
+        color:white;
+         border:none;
+         padding:12px 20px;
+          border-radius:8px;
+           cursor:pointer;
+           font-size:16px;
+           }
+        button:hover { background:darkgreen;
+         }
+        .captcha { display:flex;
+        align-items:center;
+        gap:10px;
+        }
+        label { font-weight:bold;
+         }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>{% if lang=="mr" %}संपर्क साधा{% else %}Contact Us{% endif %}</h1>
+    <form action="/contact?lang={{lang}}" method="post">
+        <label>{% if lang=="mr" %}पूर्ण नाव{% else %}Full Name{% endif %}</label>
+        <input type="text" name="name" required>
+
+        <label>{% if lang=="mr" %}ई-मेल{% else %}Email Address{% endif %}</label>
+        <input type="email" name="email" required>
+
+        <label>{% if lang=="mr" %}दूरध्वनी क्रमांक (ऐच्छिक){% else %}Phone Number (optional){% endif %}</label>
+        <input type="text" name="phone">
+
+        <label>{% if lang=="mr" %}विषय{% else %}Subject{% endif %}</label>
+        <input type="text" name="subject" required>
+
+        <label>{% if lang=="mr" %}संदेश{% else %}Message{% endif %}</label>
+        <textarea name="message" required></textarea>
+
+        <div class="captcha">
+            <label>{% if lang=="mr" %}कृपया 3 + 4 चे उत्तर द्या{% else %}Please solve 3 + 4{% endif %}</label>
+            <input type="text" name="captcha" required>
+        </div>
+
+        <button type="submit">{% if lang=="mr" %}संदेश पाठवा{% else %}Send Message{% endif %}</button>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Upload</title>
+
+<style>
+body{
+font-family: Arial, sans-serif;
+background:#f0fff0;
+text-align:center;
+padding-top:100px;
+}
+
+.container{
+background:white;
+width:600px;
+margin:auto;
+padding:40px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+h1{
+color:#2e7d32;
+font-size:40px;
+margin-bottom:20px;
+}
+
+p{
+font-size:18px;
+margin-bottom:30px;
+}
+
+.button-row {
+display: flex;
+justify-content: center;
+gap: 15px;
+margin-top: 20px;
+}
+
+button{
+background:#2e7d32;
+color:white;
+border:none;
+padding:15px 30px;
+font-size:18px;
+border-radius:6px;
+cursor:pointer;
+min-width: 180px;
+}
+
+button:hover{
+background:#1b5e20;
+}
+
+a{
+display:block;
+margin-top:30px;
+font-size:18px;
+color:#2e7d32;
+text-decoration:none;
+}
+
+a:hover{
+text-decoration:underline;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>
+{% if lang=="mr" %}
+पिकाचा फोटो अपलोड करा
+{% else %}
+Upload Your Crop Image
+{% endif %}
+</h1>
+
+<p>
+{% if lang=="mr" %}
+पिकाच्या पानांचा स्पष्ट फोटो काढून अपलोड करा जेणेकरून रोग ओळखता येईल.
+{% else %}
+Take a clear photo of your crop leaves and upload to detect disease.
+{% endif %}
+</p>
+
+<form action="/upload?lang={{lang}}" method="POST" enctype="multipart/form-data">
+    <input type="file" name="image" accept="image/*" required>
+    <br><br>
+
+    <div class="button-row">
+        <button type="submit">
+            {% if lang=="mr" %} अपलोड करा {% else %} Upload & Detect {% endif %}
+        </button>
+    </div>
+</form>
+
+<a href="/?lang={{lang}}">
+{% if lang=="mr" %}
+मुख्य पृष्ठावर जा
+{% else %}
+Back to Home
+{% endif %}
+</a>
+
+</div>
+</body>
+</html>
